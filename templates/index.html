@@ -666,3 +666,315 @@
 
 </body>
 </html>
+<!-- SMART IRRIGATION VOICE ASSISTANT -->
+
+<div style="
+    background:white;
+    margin:25px auto;
+    padding:22px;
+    width:90%;
+    max-width:900px;
+    border-radius:18px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.1);
+    text-align:center;
+">
+
+    <h2>🤖 Smart Irrigation Assistant</h2>
+
+    <p>Ask about soil moisture, water level, rain or temperature.</p>
+
+    <input
+        id="assistantQuestion"
+        type="text"
+        placeholder="Ask a question..."
+        style="
+            width:100%;
+            padding:14px;
+            border:1px solid #ccc;
+            border-radius:10px;
+            font-size:16px;
+        "
+    >
+
+    <div style="margin-top:15px;">
+
+        <button onclick="askIrrigationAssistant()"
+        style="padding:12px 20px;background:#146b35;color:white;border:0;border-radius:10px;">
+            💬 Ask
+        </button>
+
+        <button onclick="startIrrigationVoice()"
+        style="padding:12px 20px;background:#1976d2;color:white;border:0;border-radius:10px;">
+            🎤 Speak
+        </button>
+
+        <button onclick="stopIrrigationVoice()"
+        style="padding:12px 20px;background:#777;color:white;border:0;border-radius:10px;">
+            ⏹ Stop
+        </button>
+
+    </div>
+
+    <div id="assistantAnswer"
+    style="
+        margin-top:20px;
+        padding:16px;
+        background:#eef7f0;
+        border-radius:12px;
+        font-size:17px;
+    ">
+        Hello! Ask me about your Smart Irrigation System.
+    </div>
+
+</div>
+
+<script>
+
+function irrigationSpeak(text) {
+
+    if (!("speechSynthesis" in window)) {
+        alert("Speech is not supported in this browser.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = /[\u0900-\u097F]/.test(text)
+        ? "hi-IN"
+        : "en-IN";
+
+    speech.rate = 0.95;
+
+    speechSynthesis.speak(speech);
+}
+
+
+async function askIrrigationAssistant(question = null) {
+
+    const input = document.getElementById("assistantQuestion");
+
+    question = question || input.value;
+
+    question = question.trim().toLowerCase();
+
+    if (!question) {
+        irrigationSpeak("Please ask a question.");
+        return;
+    }
+
+    document.getElementById("assistantAnswer").innerText =
+        "Checking live sensor readings...";
+
+    try {
+
+        const response = await fetch("/api/data", {
+            cache: "no-store"
+        });
+
+        const d = await response.json();
+
+        const soil = Number(d.soilMoisture || 0);
+        const water = Number(d.waterLevel || 0);
+        const rain = Number(d.rain || 0);
+        const temp = Number(d.temperature || 0);
+        const humidity = Number(d.humidity || 0);
+        const pump = d.pump || "OFF";
+
+        let answer = "";
+
+        if (
+            question.includes("status") ||
+            question.includes("condition") ||
+            question.includes("system") ||
+            question.includes("स्थिति")
+        ) {
+
+            answer =
+                `System status. Soil moisture ${soil} percent. ` +
+                `Water level ${water} percent. Rain ${rain} percent. ` +
+                `Temperature ${temp} degrees. Humidity ${humidity} percent. ` +
+                `Pump is ${pump}.`;
+
+        }
+
+        else if (
+            question.includes("water") ||
+            question.includes("irrigat") ||
+            question.includes("पानी") ||
+            question.includes("सिंचाई")
+        ) {
+
+            if (soil < 40 && rain < 20 && water > 10) {
+
+                answer =
+                    `Soil moisture is ${soil} percent. ` +
+                    `The soil may need watering. ` +
+                    `Water level is ${water} percent.`;
+
+            } else if (rain >= 20) {
+
+                answer =
+                    `Rain is detected. Soil moisture is ${soil} percent. ` +
+                    `Check the soil before watering.`;
+
+            } else if (water <= 10) {
+
+                answer =
+                    `Water tank level is low at ${water} percent. ` +
+                    `Check the water supply before irrigation.`;
+
+            } else {
+
+                answer =
+                    `Soil moisture is ${soil} percent. ` +
+                    `Watering may not be needed right now.`;
+            }
+
+        }
+
+        else if (
+            question.includes("soil") ||
+            question.includes("moisture") ||
+            question.includes("मिट्टी")
+        ) {
+
+            answer =
+                `Current soil moisture is ${soil} percent.`;
+
+        }
+
+        else if (
+            question.includes("level") ||
+            question.includes("tank") ||
+            question.includes("जल स्तर")
+        ) {
+
+            answer =
+                `Current water level is ${water} percent.`;
+
+        }
+
+        else if (
+            question.includes("rain") ||
+            question.includes("weather") ||
+            question.includes("बारिश")
+        ) {
+
+            answer =
+                `Current rain sensor reading is ${rain} percent.`;
+
+        }
+
+        else if (
+            question.includes("temperature") ||
+            question.includes("hot") ||
+            question.includes("तापमान")
+        ) {
+
+            answer =
+                `Current temperature is ${temp} degrees Celsius.`;
+
+        }
+
+        else if (
+            question.includes("humidity") ||
+            question.includes("नमी")
+        ) {
+
+            answer =
+                `Current air humidity is ${humidity} percent.`;
+
+        }
+
+        else if (
+            question.includes("pump") ||
+            question.includes("मोटर")
+        ) {
+
+            answer =
+                `The pump status is ${pump}.`;
+
+        }
+
+        else {
+
+            answer =
+                `I can answer about soil moisture, water level, ` +
+                `rain, temperature, humidity, pump and watering. ` +
+                `Please ask a question about these.`;
+
+        }
+
+        document.getElementById("assistantAnswer").innerText = answer;
+
+        irrigationSpeak(answer);
+
+    } catch (error) {
+
+        const answer =
+            "Unable to read sensor data right now. Please check the server.";
+
+        document.getElementById("assistantAnswer").innerText = answer;
+
+        irrigationSpeak(answer);
+    }
+}
+
+
+function startIrrigationVoice() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+
+        alert("Voice recognition is not supported. Try Chrome.");
+
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+    recognition.continuous = false;
+
+    recognition.onresult = function(event) {
+
+        const question =
+            event.results[0][0].transcript;
+
+        document.getElementById("assistantQuestion").value = question;
+
+        askIrrigationAssistant(question);
+    };
+
+    recognition.onerror = function(event) {
+
+        document.getElementById("assistantAnswer").innerText =
+            "Voice recognition error: " + event.error;
+    };
+
+    window.irrigationRecognition = recognition;
+
+    recognition.start();
+
+    document.getElementById("assistantAnswer").innerText =
+        "Listening... Speak now.";
+}
+
+
+function stopIrrigationVoice() {
+
+    if (window.irrigationRecognition) {
+        window.irrigationRecognition.stop();
+    }
+
+    speechSynthesis.cancel();
+
+}
+
+</script>
