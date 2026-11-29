@@ -1,200 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-    <title>Smart Irrigation System</title>
+<title>Smart Irrigation System</title>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+*{box-sizing:border-box}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #eef7f0;
-            color: #10233d;
-        }
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#eef7f0;
+    color:#10233d;
+}
 
-        .header {
-            background: #146b35;
-            color: white;
-            text-align: center;
-            padding: 28px 15px;
-        }
+.header{
+    background:#146b35;
+    color:white;
+    text-align:center;
+    padding:28px 15px;
+}
 
-        .header h1 {
-            margin: 0;
-            font-size: 32px;
-        }
+.header h1{
+    margin:0;
+    font-size:32px;
+}
 
-        .header p {
-            margin: 8px 0 0;
-            font-size: 16px;
-        }
+.header p{
+    margin:8px 0 0;
+}
 
-        .container {
-            width: 90%;
-            max-width: 1400px;
-            margin: 25px auto;
-        }
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:25px auto;
+}
 
-        .status {
-            background: white;
-            padding: 15px 20px;
-            border-radius: 14px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
-            margin-bottom: 20px;
+.status{
+    background:white;
+    padding:15px 20px;
+    border-radius:14px;
+    box-shadow:0 3px 12px rgba(0,0,0,.1);
+    margin-bottom:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
 
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+.online{
+    color:#00a83b;
+    font-weight:bold;
+}
 
-        .online {
-            color: #00a83b;
-            font-weight: bold;
-        }
+.waiting{
+    color:#e68a00;
+    font-weight:bold;
+}
 
-        .waiting {
-            color: #e68a00;
-            font-weight: bold;
-        }
+.cards{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:16px;
+    margin-bottom:20px;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 16px;
-            margin-bottom: 20px;
-        }
+.card{
+    background:white;
+    border-radius:15px;
+    padding:20px 10px;
+    text-align:center;
+    box-shadow:0 3px 12px rgba(0,0,0,.1);
+}
 
-        .card {
-            background: white;
-            border-radius: 15px;
-            padding: 20px 10px;
-            text-align: center;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
-        }
+.icon{
+    font-size:38px;
+}
 
-        .icon {
-            font-size: 38px;
-        }
+.card h3{
+    margin:8px 0;
+}
 
-        .card h3 {
-            margin: 8px 0;
-            font-size: 18px;
-        }
+.value{
+    font-size:30px;
+    font-weight:bold;
+    color:#111;
+}
 
-        .value {
-            font-size: 30px;
-            font-weight: bold;
-            color: #111;
-        }
+.unit{
+    font-size:14px;
+}
 
-        .unit {
-            font-size: 14px;
-            margin-top: 3px;
-        }
+.system{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-bottom:25px;
+}
 
-        .system {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 25px;
-        }
+.system-card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 3px 12px rgba(0,0,0,.1);
+}
 
-        .system-card {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            text-align: center;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
-        }
+.system-card h2{
+    margin-top:0;
+}
 
-        .system-card h2 {
-            margin-top: 0;
-        }
+.pump{
+    font-size:30px;
+    font-weight:bold;
+}
 
-        .pump {
-            font-size: 30px;
-            font-weight: bold;
-        }
+.pump-on{
+    color:#00a83b;
+}
 
-        .pump-on {
-            color: #00a83b;
-        }
+.pump-off{
+    color:#e32626;
+}
 
-        .pump-off {
-            color: #e32626;
-        }
+.graphs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
 
-        .graphs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
+.graph-card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 3px 12px rgba(0,0,0,.1);
+}
 
-        .graph-card {
-            background: white;
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
-        }
+.graph-card h2{
+    text-align:center;
+    font-size:20px;
+    margin-top:0;
+}
 
-        .graph-card h2 {
-            text-align: center;
-            font-size: 20px;
-            margin-top: 0;
-        }
+.chart-container{
+    position:relative;
+    height:300px;
+}
 
-        .chart-container {
-            position: relative;
-            height: 300px;
-        }
+/* VOICE ASSISTANT */
 
-        @media (max-width: 1100px) {
-            .cards {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
+.assistant{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    margin-top:25px;
+    box-shadow:0 3px 12px rgba(0,0,0,.1);
+}
 
-        @media (max-width: 700px) {
-            .cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
+.assistant h2{
+    text-align:center;
+    color:#146b35;
+}
 
-            .system {
-                grid-template-columns: 1fr;
-            }
+#assistantQuestion{
+    width:100%;
+    padding:14px;
+    font-size:16px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    outline:none;
+}
 
-            .graphs {
-                grid-template-columns: 1fr;
-            }
+#assistantQuestion:focus{
+    border-color:#146b35;
+}
 
-            .header h1 {
-                font-size: 25px;
-            }
-        }
+.buttons{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
 
-        @media (max-width: 450px) {
-            .cards {
-                grid-template-columns: 1fr;
-            }
+button{
+    border:0;
+    padding:12px 20px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    touch-action:manipulation;
+}
 
-            .container {
-                width: 94%;
-            }
-        }
-    </style>
+#askButton{
+    background:#146b35;
+    color:white;
+}
+
+#speakButton{
+    background:#1976d2;
+    color:white;
+}
+
+#stopButton{
+    background:#d32f2f;
+    color:white;
+}
+
+button:hover{
+    opacity:.85;
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+#assistantAnswer{
+    margin-top:18px;
+    padding:15px;
+    min-height:55px;
+    background:#f1f8f3;
+    border-left:5px solid #146b35;
+    border-radius:8px;
+    font-size:17px;
+    line-height:1.5;
+}
+
+@media(max-width:1100px){
+    .cards{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:700px){
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .system,
+    .graphs{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:450px){
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .container{
+        width:94%;
+    }
+
+    .header h1{
+        font-size:25px;
+    }
+}
+</style>
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <div class="header">
     <h1>🌱 SMART IRRIGATION SYSTEM</h1>
@@ -203,672 +276,761 @@
 
 <div class="container">
 
-    <!-- SERVER STATUS -->
-    <div class="status">
-        <div>
-            Server:
-            <span id="serverStatus" class="waiting">● CONNECTING...</span>
-        </div>
+<!-- SERVER STATUS -->
 
-        <div>
-            Last Update:
-            <b id="lastUpdate">Waiting for ESP32...</b>
-        </div>
+<div class="status">
+    <div>
+        Server:
+        <span id="serverStatus" class="waiting">
+            ● CONNECTING...
+        </span>
     </div>
 
-
-    <!-- SENSOR CARDS -->
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">🌱</div>
-            <h3>Soil Moisture</h3>
-            <div class="value" id="soilMoisture">0</div>
-            <div class="unit">%</div>
-        </div>
-
-        <div class="card">
-            <div class="icon">💧</div>
-            <h3>Water Level</h3>
-            <div class="value" id="waterLevel">0</div>
-            <div class="unit">%</div>
-        </div>
-
-        <div class="card">
-            <div class="icon">🌧️</div>
-            <h3>Rain</h3>
-            <div class="value" id="rain">0</div>
-            <div class="unit">%</div>
-        </div>
-
-        <div class="card">
-            <div class="icon">🌡️</div>
-            <h3>Temperature</h3>
-            <div class="value" id="temperature">0.0</div>
-            <div class="unit">°C</div>
-        </div>
-
-        <div class="card">
-            <div class="icon">💨</div>
-            <h3>Humidity</h3>
-            <div class="value" id="humidity">0.0</div>
-            <div class="unit">%</div>
-        </div>
-
-        <div class="card">
-            <div class="icon">🌿</div>
-            <h3>Plant Signal</h3>
-            <div class="value" id="plantSignal">0</div>
-            <div class="unit">%</div>
-        </div>
-
+    <div>
+        Last Update:
+        <b id="lastUpdate">Waiting for ESP32...</b>
     </div>
+</div>
 
+<!-- SENSOR CARDS -->
 
-    <!-- PUMP AND MODE -->
-    <div class="system">
+<div class="cards">
 
-        <div class="system-card">
-            <h2>💧 Pump Status</h2>
-            <div id="pumpStatus" class="pump pump-off">
-                OFF
-            </div>
-        </div>
+<div class="card">
+    <div class="icon">🌱</div>
+    <h3>Soil Moisture</h3>
+    <div class="value" id="soilMoisture">0</div>
+    <div class="unit">%</div>
+</div>
 
-        <div class="system-card">
-            <h2>⚙️ System Mode</h2>
-            <div id="systemMode" class="pump">
-                MONITORING
-            </div>
-        </div>
+<div class="card">
+    <div class="icon">💧</div>
+    <h3>Water Level</h3>
+    <div class="value" id="waterLevel">0</div>
+    <div class="unit">%</div>
+</div>
 
-    </div>
+<div class="card">
+    <div class="icon">🌧️</div>
+    <h3>Rain</h3>
+    <div class="value" id="rain">0</div>
+    <div class="unit">%</div>
+</div>
 
+<div class="card">
+    <div class="icon">🌡️</div>
+    <h3>Temperature</h3>
+    <div class="value" id="temperature">0</div>
+    <div class="unit">°C</div>
+</div>
 
-    <!-- SIX GRAPHS -->
-    <div class="graphs">
+<div class="card">
+    <div class="icon">💦</div>
+    <h3>Humidity</h3>
+    <div class="value" id="humidity">0</div>
+    <div class="unit">%</div>
+</div>
 
-        <div class="graph-card">
-            <h2>🌱 Soil Moisture Graph</h2>
-            <div class="chart-container">
-                <canvas id="soilChart"></canvas>
-            </div>
-        </div>
-
-        <div class="graph-card">
-            <h2>💧 Water Level Graph</h2>
-            <div class="chart-container">
-                <canvas id="waterChart"></canvas>
-            </div>
-        </div>
-
-        <div class="graph-card">
-            <h2>🌧️ Rain Graph</h2>
-            <div class="chart-container">
-                <canvas id="rainChart"></canvas>
-            </div>
-        </div>
-
-        <div class="graph-card">
-            <h2>🌡️ Temperature Graph</h2>
-            <div class="chart-container">
-                <canvas id="temperatureChart"></canvas>
-            </div>
-        </div>
-
-        <div class="graph-card">
-            <h2>💨 Humidity Graph</h2>
-            <div class="chart-container">
-                <canvas id="humidityChart"></canvas>
-            </div>
-        </div>
-
-        <div class="graph-card">
-            <h2>🌿 Plant Signal Graph</h2>
-            <div class="chart-container">
-                <canvas id="plantChart"></canvas>
-            </div>
-        </div>
-
-    </div>
+<div class="card">
+    <div class="icon">🌿</div>
+    <h3>Plant Signal</h3>
+    <div class="value" id="plantSignal">0</div>
+    <div class="unit">%</div>
+</div>
 
 </div>
 
+<!-- PUMP + MODE -->
+
+<div class="system">
+
+<div class="system-card">
+    <h2>🚰 Pump Status</h2>
+    <div id="pumpStatus" class="pump pump-off">
+        OFF
+    </div>
+</div>
+
+<div class="system-card">
+    <h2>⚙️ System Mode</h2>
+    <div id="systemMode" class="pump">
+        AUTOMATIC
+    </div>
+</div>
+
+</div>
+
+<!-- GRAPHS -->
+
+<div class="graphs">
+
+<div class="graph-card">
+    <h2>🌱 Soil Moisture</h2>
+    <div class="chart-container">
+        <canvas id="soilChart"></canvas>
+    </div>
+</div>
+
+<div class="graph-card">
+    <h2>💧 Water Level</h2>
+    <div class="chart-container">
+        <canvas id="waterChart"></canvas>
+    </div>
+</div>
+
+<div class="graph-card">
+    <h2>🌧️ Rain</h2>
+    <div class="chart-container">
+        <canvas id="rainChart"></canvas>
+    </div>
+</div>
+
+<div class="graph-card">
+    <h2>🌡️ Temperature</h2>
+    <div class="chart-container">
+        <canvas id="temperatureChart"></canvas>
+    </div>
+</div>
+
+<div class="graph-card">
+    <h2>💦 Humidity</h2>
+    <div class="chart-container">
+        <canvas id="humidityChart"></canvas>
+    </div>
+</div>
+
+<div class="graph-card">
+    <h2>🌿 Plant Signal</h2>
+    <div class="chart-container">
+        <canvas id="plantChart"></canvas>
+    </div>
+</div>
+
+</div>
+
+<!-- VOICE ASSISTANT -->
+
+<div class="assistant">
+
+<h2>🎤 Smart Irrigation Voice Assistant</h2>
+
+<input
+    id="assistantQuestion"
+    type="text"
+    placeholder="Ask: What is soil moisture?"
+>
+
+<div class="buttons">
+
+<button id="askButton" type="button">
+    🔎 Ask
+</button>
+
+<button id="speakButton" type="button">
+    🎤 Speak
+</button>
+
+<button id="stopButton" type="button">
+    ⛔ Stop
+</button>
+
+</div>
+
+<div id="assistantAnswer">
+    Voice Assistant Ready.
+</div>
+
+</div>
+
+</div>
 
 <script>
 
-    // =====================================================
-    // CHART SETTINGS
-    // =====================================================
+/* =====================================================
+   CHART SETUP
+===================================================== */
 
-    const maxPoints = 20;
+const MAX_POINTS = 20;
 
-    const labels = [];
+function createChart(id, label, unit) {
 
-    const soilData = [];
-    const waterData = [];
-    const rainData = [];
-    const temperatureData = [];
-    const humidityData = [];
-    const plantData = [];
+    return new Chart(
+        document.getElementById(id),
+        {
+            type:"line",
 
+            data:{
+                labels:[],
+                datasets:[
+                    {
+                        label:label,
+                        data:[],
+                        borderWidth:2,
+                        tension:.3,
+                        fill:false
+                    }
+                ]
+            },
 
-    // =====================================================
-    // CREATE CHART
-    // =====================================================
+            options:{
+                responsive:true,
+                maintainAspectRatio:false,
 
-    function createChart(canvasId, label, data, yTitle) {
-
-        return new Chart(
-            document.getElementById(canvasId),
-            {
-                type: "line",
-
-                data: {
-                    labels: labels,
-
-                    datasets: [{
-                        label: label,
-                        data: data,
-
-                        borderWidth: 3,
-
-                        tension: 0.3,
-
-                        fill: false,
-
-                        pointRadius: 3
-                    }]
+                scales:{
+                    y:{
+                        beginAtZero:true
+                    }
                 },
 
-                options: {
-
-                    responsive: true,
-
-                    maintainAspectRatio: false,
-
-                    animation: false,
-
-                    scales: {
-
-                        y: {
-                            beginAtZero: true,
-
-                            max: yTitle === "Temperature (°C)"
-                                ? 50
-                                : 100,
-
-                            title: {
-                                display: true,
-                                text: yTitle
-                            }
-                        },
-
-                        x: {
-                            title: {
-                                display: true,
-                                text: "Time"
-                            }
-                        }
+                plugins:{
+                    legend:{
+                        display:true
                     }
                 }
             }
-        );
+        }
+    );
+}
+
+const soilChart =
+    createChart("soilChart","Soil Moisture (%)","%");
+
+const waterChart =
+    createChart("waterChart","Water Level (%)","%");
+
+const rainChart =
+    createChart("rainChart","Rain (%)","%");
+
+const temperatureChart =
+    createChart("temperatureChart","Temperature (°C)","°C");
+
+const humidityChart =
+    createChart("humidityChart","Humidity (%)","%");
+
+const plantChart =
+    createChart("plantChart","Plant Signal (%)","%");
+
+
+function addPoint(chart,value){
+
+    const time =
+        new Date().toLocaleTimeString();
+
+    chart.data.labels.push(time);
+    chart.data.datasets[0].data.push(value);
+
+    if(chart.data.labels.length > MAX_POINTS){
+
+        chart.data.labels.shift();
+        chart.data.datasets[0].data.shift();
+
     }
 
-
-    // =====================================================
-    // CREATE SIX GRAPHS
-    // =====================================================
-
-    const soilChart = createChart(
-        "soilChart",
-        "Soil Moisture (%)",
-        soilData,
-        "Soil Moisture (%)"
-    );
-
-    const waterChart = createChart(
-        "waterChart",
-        "Water Level (%)",
-        waterData,
-        "Water Level (%)"
-    );
-
-    const rainChart = createChart(
-        "rainChart",
-        "Rain (%)",
-        rainData,
-        "Rain (%)"
-    );
-
-    const temperatureChart = createChart(
-        "temperatureChart",
-        "Temperature (°C)",
-        temperatureData,
-        "Temperature (°C)"
-    );
-
-    const humidityChart = createChart(
-        "humidityChart",
-        "Humidity (%)",
-        humidityData,
-        "Humidity (%)"
-    );
-
-    const plantChart = createChart(
-        "plantChart",
-        "Plant Signal (%)",
-        plantData,
-        "Plant Signal (%)"
-    );
+    chart.update("none");
+}
 
 
-    // =====================================================
-    // UPDATE GRAPHS
-    // =====================================================
+/* =====================================================
+   UPDATE DASHBOARD
+===================================================== */
 
-    function updateCharts(data) {
+async function updateDashboard(){
 
-        const time = new Date().toLocaleTimeString();
+    try{
 
-        labels.push(time);
+        const response =
+            await fetch("/api/data",{
+                cache:"no-store"
+            });
 
-        soilData.push(Number(data.soilMoisture || 0));
-        waterData.push(Number(data.waterLevel || 0));
-        rainData.push(Number(data.rain || 0));
-
-        temperatureData.push(
-            Number(data.temperature || 0)
-        );
-
-        humidityData.push(
-            Number(data.humidity || 0)
-        );
-
-        plantData.push(
-            Number(data.plantSignal || 0)
-        );
-
-
-        // Keep only latest 20 readings
-
-        if (labels.length > maxPoints) {
-            labels.shift();
-
-            soilData.shift();
-            waterData.shift();
-            rainData.shift();
-            temperatureData.shift();
-            humidityData.shift();
-            plantData.shift();
+        if(!response.ok){
+            throw new Error("Server error");
         }
 
+        const data =
+            await response.json();
 
-        soilChart.update();
-        waterChart.update();
-        rainChart.update();
-        temperatureChart.update();
-        humidityChart.update();
-        plantChart.update();
+        document.getElementById("soilMoisture").textContent =
+            Number(data.soilMoisture ?? 0).toFixed(0);
+
+        document.getElementById("waterLevel").textContent =
+            Number(data.waterLevel ?? 0).toFixed(0);
+
+        document.getElementById("rain").textContent =
+            Number(data.rain ?? 0).toFixed(0);
+
+        document.getElementById("temperature").textContent =
+            Number(data.temperature ?? 0).toFixed(1);
+
+        document.getElementById("humidity").textContent =
+            Number(data.humidity ?? 0).toFixed(0);
+
+        document.getElementById("plantSignal").textContent =
+            Number(data.plantSignal ?? 0).toFixed(0);
+
+        document.getElementById("pumpStatus").textContent =
+            data.pump ?? "OFF";
+
+        document.getElementById("systemMode").textContent =
+            data.mode ?? "AUTOMATIC";
+
+        document.getElementById("lastUpdate").textContent =
+            data.lastUpdate ?? "Waiting...";
+
+        const pump =
+            String(data.pump ?? "OFF").toUpperCase();
+
+        const pumpElement =
+            document.getElementById("pumpStatus");
+
+        pumpElement.classList.remove(
+            "pump-on",
+            "pump-off"
+        );
+
+        if(pump === "ON"){
+            pumpElement.classList.add("pump-on");
+        }else{
+            pumpElement.classList.add("pump-off");
+        }
+
+        document.getElementById("serverStatus").textContent =
+            "● ONLINE";
+
+        document.getElementById("serverStatus").className =
+            "online";
+
+        addPoint(
+            soilChart,
+            Number(data.soilMoisture ?? 0)
+        );
+
+        addPoint(
+            waterChart,
+            Number(data.waterLevel ?? 0)
+        );
+
+        addPoint(
+            rainChart,
+            Number(data.rain ?? 0)
+        );
+
+        addPoint(
+            temperatureChart,
+            Number(data.temperature ?? 0)
+        );
+
+        addPoint(
+            humidityChart,
+            Number(data.humidity ?? 0)
+        );
+
+        addPoint(
+            plantChart,
+            Number(data.plantSignal ?? 0)
+        );
+
+        window.latestSensorData = data;
+
     }
 
+    catch(error){
 
-    // =====================================================
-    // GET LIVE DATA FROM FLASK
-    // =====================================================
+        console.error(error);
 
-    async function getSensorData() {
+        document.getElementById("serverStatus").textContent =
+            "● OFFLINE";
 
-        try {
-
-            const response = await fetch(
-                "/api/data",
-                {
-                    cache: "no-store"
-                }
-            );
-
-            if (!response.ok) {
-                throw new Error("Server error");
-            }
-
-            const data = await response.json();
-
-
-            // Server status
-
-            document.getElementById(
-                "serverStatus"
-            ).textContent = "● ONLINE";
-
-            document.getElementById(
-                "serverStatus"
-            ).className = "online";
-
-
-            // Sensor values
-
-            document.getElementById(
-                "soilMoisture"
-            ).textContent =
-                data.soilMoisture ?? 0;
-
-
-            document.getElementById(
-                "waterLevel"
-            ).textContent =
-                data.waterLevel ?? 0;
-
-
-            document.getElementById(
-                "rain"
-            ).textContent =
-                data.rain ?? 0;
-
-
-            document.getElementById(
-                "temperature"
-            ).textContent =
-                Number(data.temperature ?? 0).toFixed(1);
-
-
-            document.getElementById(
-                "humidity"
-            ).textContent =
-                Number(data.humidity ?? 0).toFixed(1);
-
-
-            document.getElementById(
-                "plantSignal"
-            ).textContent =
-                data.plantSignal ?? 0;
-
-
-            // Pump
-
-            const pump = String(
-                data.pump ?? "OFF"
-            ).toUpperCase();
-
-            const pumpElement =
-                document.getElementById("pumpStatus");
-
-            pumpElement.textContent = pump;
-
-            if (pump === "ON") {
-
-                pumpElement.className =
-                    "pump pump-on";
-
-            } else {
-
-                pumpElement.className =
-                    "pump pump-off";
-            }
-
-
-            // Mode
-
-            document.getElementById(
-                "systemMode"
-            ).textContent =
-                data.mode ?? "MONITORING";
-
-
-            // Last update
-
-            document.getElementById(
-                "lastUpdate"
-            ).textContent =
-                data.lastUpdate ??
-                "Waiting for ESP32...";
-
-
-            // Update graphs
-
-            updateCharts(data);
-
-        }
-
-        catch (error) {
-
-            console.log(
-                "Unable to get data:",
-                error
-            );
-
-            document.getElementById(
-                "serverStatus"
-            ).textContent =
-                "● OFFLINE";
-
-            document.getElementById(
-                "serverStatus"
-            ).className =
-                "waiting";
-        }
+        document.getElementById("serverStatus").className =
+            "waiting";
     }
+}
 
 
-    // =====================================================
-    // START LIVE UPDATES
-    // =====================================================
+/* =====================================================
+   VOICE ASSISTANT
+===================================================== */
 
-    getSensorData();
+let recognition = null;
 
-    setInterval(
-        getSensorData,
-        2000
-    );
+let isListening = false;
 
-</script>
 
-</body>
-</html>
-<!-- SMART IRRIGATION VOICE ASSISTANT -->
+/* ---------- SPEAK ---------- */
 
-<div style="
-    background:white;
-    margin:25px auto;
-    padding:22px;
-    width:90%;
-    max-width:900px;
-    border-radius:18px;
-    box-shadow:0 3px 12px rgba(0,0,0,0.1);
-    text-align:center;
-">
+function irrigationSpeak(text){
 
-    <h2>🤖 Smart Irrigation Assistant</h2>
-
-    <p>Ask about soil moisture, water level, rain or temperature.</p>
-
-    <input
-        id="assistantQuestion"
-        type="text"
-        placeholder="Ask a question..."
-        style="
-            width:100%;
-            padding:14px;
-            border:1px solid #ccc;
-            border-radius:10px;
-            font-size:16px;
-        "
-    >
-
-    <div style="margin-top:15px;">
-
-        <button onclick="askIrrigationAssistant()"
-        style="padding:12px 20px;background:#146b35;color:white;border:0;border-radius:10px;">
-            💬 Ask
-        </button>
-
-        <button onclick="startIrrigationVoice()"
-        style="padding:12px 20px;background:#1976d2;color:white;border:0;border-radius:10px;">
-            🎤 Speak
-        </button>
-
-        <button onclick="stopIrrigationVoice()"
-        style="padding:12px 20px;background:#777;color:white;border:0;border-radius:10px;">
-            ⏹ Stop
-        </button>
-
-    </div>
-
-    <div id="assistantAnswer"
-    style="
-        margin-top:20px;
-        padding:16px;
-        background:#eef7f0;
-        border-radius:12px;
-        font-size:17px;
-    ">
-        Hello! Ask me about your Smart Irrigation System.
-    </div>
-
-</div>
-
-<script>
-
-function irrigationSpeak(text) {
-
-    if (!("speechSynthesis" in window)) {
-        alert("Speech is not supported in this browser.");
+    if(!("speechSynthesis" in window)){
         return;
     }
 
     speechSynthesis.cancel();
 
-    const speech = new SpeechSynthesisUtterance(text);
+    const speech =
+        new SpeechSynthesisUtterance(text);
 
-    speech.lang = /[\u0900-\u097F]/.test(text)
+    speech.lang =
+        /[\u0900-\u097F]/.test(text)
         ? "hi-IN"
         : "en-IN";
 
-    speech.rate = 0.95;
+    speech.rate = .9;
 
     speechSynthesis.speak(speech);
 }
 
 
-async function askIrrigationAssistant(question = null) {
+/* ---------- ANSWER QUESTION ---------- */
 
-    const input = document.getElementById("assistantQuestion");
+async function askIrrigationAssistant(){
 
-    question = question || input.value;
+    const input =
+        document.getElementById("assistantQuestion");
 
-    question = question.trim().toLowerCase();
+    const answerBox =
+        document.getElementById("assistantAnswer");
 
-    if (!question) {
-        irrigationSpeak("Please ask a question.");
+    const question =
+        input.value.trim().toLowerCase();
+
+    if(!question){
+
+        answerBox.textContent =
+            "Please ask a question.";
+
         return;
     }
 
-    document.getElementById("assistantAnswer").innerText =
-        "Checking live sensor readings...";
+    answerBox.textContent =
+        "Checking live irrigation data...";
 
-    try {
+    try{
 
-        const response = await fetch("/api/data", {
-            cache: "no-store"
-        });
+        const response =
+            await fetch("/api/data",{
+                cache:"no-store"
+            });
 
-        const d = await response.json();
+        const data =
+            await response.json();
 
-        const soil = Number(d.soilMoisture || 0);
-        const water = Number(d.waterLevel || 0);
-        const rain = Number(d.rain || 0);
-        const temp = Number(d.temperature || 0);
-        const humidity = Number(d.humidity || 0);
-        const pump = d.pump || "OFF";
+        const soil =
+            Number(data.soilMoisture ?? 0);
+
+        const water =
+            Number(data.waterLevel ?? 0);
+
+        const rain =
+            Number(data.rain ?? 0);
+
+        const temp =
+            Number(data.temperature ?? 0);
+
+        const humidity =
+            Number(data.humidity ?? 0);
+
+        const plant =
+            Number(data.plantSignal ?? 0);
+
+        const pump =
+            String(data.pump ?? "OFF");
+
+        const mode =
+            String(data.mode ?? "AUTOMATIC");
 
         let answer = "";
 
-        if (
-            question.includes("status") ||
-            question.includes("condition") ||
-            question.includes("system") ||
-            question.includes("स्थिति")
-        ) {
+        if(
+            question.includes("soil") ||
+            question.includes("moisture")
+        ){
 
             answer =
-                `System status. Soil moisture ${soil} percent. ` +
-                `Water level ${water} percent. Rain ${rain} percent. ` +
-                `Temperature ${temp} degrees. Humidity ${humidity} percent. ` +
+                `Soil moisture is ${soil.toFixed(0)} percent.`;
+
+        }
+
+        else if(
+            question.includes("water")
+        ){
+
+            answer =
+                `Water level is ${water.toFixed(0)} percent.`;
+
+        }
+
+        else if(
+            question.includes("rain")
+        ){
+
+            answer =
+                `Rain level is ${rain.toFixed(0)} percent.`;
+
+        }
+
+        else if(
+            question.includes("temperature") ||
+            question.includes("temp")
+        ){
+
+            answer =
+                `Temperature is ${temp.toFixed(1)} degrees Celsius.`;
+
+        }
+
+        else if(
+            question.includes("humidity")
+        ){
+
+            answer =
+                `Humidity is ${humidity.toFixed(0)} percent.`;
+
+        }
+
+        else if(
+            question.includes("plant")
+        ){
+
+            answer =
+                `Plant signal is ${plant.toFixed(0)} percent.`;
+
+        }
+
+        else if(
+            question.includes("pump")
+        ){
+
+            answer =
+                `The pump is ${pump}.`;
+
+        }
+
+        else if(
+            question.includes("mode")
+        ){
+
+            answer =
+                `System mode is ${mode}.`;
+
+        }
+
+        else if(
+            question.includes("status") ||
+            question.includes("condition") ||
+            question.includes("how is")
+        ){
+
+            answer =
+                `Soil moisture ${soil.toFixed(0)} percent, ` +
+                `water level ${water.toFixed(0)} percent, ` +
+                `rain ${rain.toFixed(0)} percent, ` +
+                `temperature ${temp.toFixed(1)} degrees Celsius, ` +
+                `humidity ${humidity.toFixed(0)} percent, ` +
+                `plant signal ${plant.toFixed(0)} percent. ` +
                 `Pump is ${pump}.`;
 
         }
 
-        else if (
-            question.includes("water") ||
-            question.includes("irrigat") ||
-            question.includes("पानी") ||
-            question.includes("सिंचाई")
-        ) {
+        else{
 
-            if (soil < 40 && rain < 20 && water > 10) {
+            answer =
+                "I can tell you about soil moisture, water level, rain, temperature, humidity, plant signal, pump and system mode.";
 
-                answer =
-                    `Soil moisture is ${soil} percent. ` +
-                    `The soil may need watering. ` +
-                    `Water level is ${water} percent.`;
+        }
 
-            } else if (rain >= 20) {
+        answerBox.textContent =
+            answer;
 
-                answer =
-                    `Rain is detected. Soil moisture is ${soil} percent. ` +
-                    `Check the soil before watering.`;
+        irrigationSpeak(answer);
 
-            } else if (water <= 10) {
+    }
 
-                answer =
-                    `Water tank level is low at ${water} percent. ` +
-                    `Check the water supply before irrigation.`;
+    catch(error){
 
-            } else {
+        answerBox.textContent =
+            "Unable to get live sensor data.";
 
-                answer =
-                    `Soil moisture is ${soil} percent. ` +
-                    `Watering may not be needed right now.`;
+        irrigationSpeak(
+            "Unable to get live sensor data."
+        );
+    }
+}
+
+
+/* ---------- START VOICE ---------- */
+
+function startIrrigationVoice(){
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if(!SpeechRecognition){
+
+        document.getElementById(
+            "assistantAnswer"
+        ).textContent =
+            "Speech recognition is not supported in this browser. Please use Google Chrome.";
+
+        return;
+    }
+
+    if(isListening){
+
+        return;
+    }
+
+    recognition =
+        new SpeechRecognition();
+
+    recognition.lang =
+        "en-IN";
+
+    recognition.interimResults =
+        false;
+
+    recognition.continuous =
+        false;
+
+    isListening = true;
+
+    document.getElementById(
+        "assistantAnswer"
+    ).textContent =
+        "🎤 Listening...";
+
+    recognition.start();
+
+    recognition.onresult =
+        function(event){
+
+            const text =
+                event.results[0][0].transcript;
+
+            document.getElementById(
+                "assistantQuestion"
+            ).value = text;
+
+            askIrrigationAssistant();
+        };
+
+    recognition.onerror =
+        function(event){
+
+            console.error(
+                "Speech error:",
+                event.error
+            );
+
+            document.getElementById(
+                "assistantAnswer"
+            ).textContent =
+                "Voice recognition error: " +
+                event.error;
+        };
+
+    recognition.onend =
+        function(){
+
+            isListening = false;
+        };
+}
+
+
+/* ---------- STOP VOICE ---------- */
+
+function stopIrrigationVoice(){
+
+    if(recognition){
+
+        try{
+            recognition.stop();
+        }
+        catch(e){}
+    }
+
+    isListening = false;
+
+    if("speechSynthesis" in window){
+        speechSynthesis.cancel();
+    }
+
+    document.getElementById(
+        "assistantAnswer"
+    ).textContent =
+        "Voice Assistant stopped.";
+}
+
+
+/* =====================================================
+   BUTTON EVENTS
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        document
+        .getElementById("askButton")
+        .addEventListener(
+            "click",
+            askIrrigationAssistant
+        );
+
+        document
+        .getElementById("speakButton")
+        .addEventListener(
+            "click",
+            startIrrigationVoice
+        );
+
+        document
+        .getElementById("stopButton")
+        .addEventListener(
+            "click",
+            stopIrrigationVoice
+        );
+
+        document
+        .getElementById("assistantQuestion")
+        .addEventListener(
+            "keydown",
+            function(event){
+
+                if(event.key === "Enter"){
+
+                    event.preventDefault();
+
+                    askIrrigationAssistant();
+                }
             }
+        );
 
-        }
+        updateDashboard();
 
-        else if (
-            question.includes("soil") ||
-            question.includes("moisture") ||
-            question.includes("मिट्टी")
-        ) {
+        setInterval(
+            updateDashboard,
+            2000
+        );
+    }
+);
 
-            answer =
-                `Current soil moisture is ${soil} percent.`;
 
-        }
+/* Compatibility functions */
 
-        else if (
-            question.includes("level") ||
-            question.includes("tank") ||
-            question.includes("जल स्तर")
-        ) {
+window.askIrrigationAssistant =
+    askIrrigationAssistant;
 
-            answer =
-                `Current water level is ${water} percent.`;
+window.startIrrigationVoice =
+    startIrrigationVoice;
 
-        }
+window.stopIrrigationVoice =
+    stopIrrigationVoice;
 
-        else if (
-            question.includes("rain") ||
-            question.includes("weather") ||
-            question.includes("बारिश")
-        ) {
+window.irrigationSpeak =
+    irrigationSpeak;
 
-            answer =
-                `Current rain sensor reading is ${rain} percent.`;
+</script>
 
-        }
-
-        else if (
-            question.includes("temperature") ||
-            question.includes("hot") ||
-            question.includes("तापमान")
-      
+</body>
+</html>
